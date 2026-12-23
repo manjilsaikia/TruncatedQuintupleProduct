@@ -19,6 +19,8 @@ the certificates, and an independent checker.
 | `two_variable.py` | Computations for Conjecture 1.6 and the expansion (5.1) | Section 5 |
 | `certificates/*.json` | 414 certificates for `U`, `V`, `V'` with `R <= 30`, and 8 for Theorem 1.5 | Table 2 |
 | `results/*.txt` | Output of the programs | |
+| `issac/benchmark.py` | Times `certify.py` and `check.py` on each case and records the sizes of the certificates; writes `issac/results/benchmark.csv` | ISSAC version, Section 5 |
+| `issac/make_tables.py` | Writes Tables 1 and 2 and the data of Figure 1 of the ISSAC version from the benchmark and the certificates | ISSAC version, Section 5 |
 
 ## Running the programs
 
@@ -29,6 +31,8 @@ Python 3.9 or later is required.
     python3 check.py                # about 20 seconds
     python3 test_statements.py      # about 15 seconds
     python3 two_variable.py         # under a second; 'python3 two_variable.py 60 4' for k <= 4
+    python3 issac/benchmark.py      # about 30 seconds; timings depend on the machine
+    python3 issac/make_tables.py    # tables and plot data of the ISSAC version
 
 All arithmetic is exact. `check.py` uses only Python's `fractions` and `numpy` (for integer cumulative sums).
 
