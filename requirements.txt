@@ -1,0 +1,2 @@
+python-flint>=0.7
+numpy

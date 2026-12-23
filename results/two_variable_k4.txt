@@ -1,0 +1,11 @@
+expansion (5.1) verified: True
+Phi_0: 3718 nonzero coefficients with n <= 60, negative: 0
+Phi_1: 3696 nonzero coefficients with n <= 60, negative: 0
+Phi_2: 3185 nonzero coefficients with n <= 60, negative: 0
+Phi_3: 2379 nonzero coefficients with n <= 60, negative: 0
+Phi_4: 1404 nonzero coefficients with n <= 60, negative: 0
+Phi'_1: 3835 nonzero coefficients with n <= 60, negative: 0
+Phi'_2: 3564 nonzero coefficients with n <= 60, negative: 0
+Phi'_3: 2944 nonzero coefficients with n <= 60, negative: 0
+Phi'_4: 2065 nonzero coefficients with n <= 60, negative: 0
+substitution z -> q^S, q -> q^R reproduces Conjecture 1.2 for the tested pairs: True

@@ -1,0 +1,9 @@
+expansion (5.1) verified: True
+Phi_0: 10198 nonzero coefficients with n <= 100, negative: 0
+Phi_1: 10176 nonzero coefficients with n <= 100, negative: 0
+Phi_2: 9345 nonzero coefficients with n <= 100, negative: 0
+Phi_3: 7979 nonzero coefficients with n <= 100, negative: 0
+Phi'_1: 10395 nonzero coefficients with n <= 100, negative: 0
+Phi'_2: 9964 nonzero coefficients with n <= 100, negative: 0
+Phi'_3: 8944 nonzero coefficients with n <= 100, negative: 0
+substitution z -> q^S, q -> q^R reproduces Conjecture 1.2 for the tested pairs: True
