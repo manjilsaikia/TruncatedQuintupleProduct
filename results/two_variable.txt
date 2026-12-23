@@ -1,9 +1,11 @@
-expansion (3) verified: True
-Phi_0: 10198 nonzero coefficients with n <= 100, negative: 0
-Phi_1: 10176 nonzero coefficients with n <= 100, negative: 0
-Phi_2: 9345 nonzero coefficients with n <= 100, negative: 0
-Phi_3: 7979 nonzero coefficients with n <= 100, negative: 0
-Phi'_1: 10395 nonzero coefficients with n <= 100, negative: 0
-Phi'_2: 9964 nonzero coefficients with n <= 100, negative: 0
-Phi'_3: 8944 nonzero coefficients with n <= 100, negative: 0
+expansion of 1/(z,q/z;q)_inf verified: True
+Phi_0: 10198 nonzero coefficients with n <= 100, negative: 0, support |s| <= n+1 and symmetric: True
+Phi_1: 10176 nonzero coefficients with n <= 100, negative: 0, support |s| <= n+1 and symmetric: True
+Phi_2: 9345 nonzero coefficients with n <= 100, negative: 0, support |s| <= n+1 and symmetric: True
+Phi_3: 7979 nonzero coefficients with n <= 100, negative: 0, support |s| <= n+1 and symmetric: True
+Phi'_1: 10395 nonzero coefficients with n <= 100, negative: 0, support |s| <= n+1 and symmetric: True
+Phi'_2: 9964 nonzero coefficients with n <= 100, negative: 0, support |s| <= n+1 and symmetric: True
+Phi'_3: 8944 nonzero coefficients with n <= 100, negative: 0, support |s| <= n+1 and symmetric: True
 substitution z -> q^S, q -> q^R reproduces Conjecture 1.1 for the tested pairs: True
+converse: [q^(Rn+s)] of the series of Conjecture 1.1 with S = 1, R = 21 equals [q^n z^s] Phi for n <= 8, |s| <= n+1, k <= 3: True
+identity for Phi_0 (k = 0) verified for n <= 40: True

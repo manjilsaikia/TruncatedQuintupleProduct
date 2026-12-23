@@ -16,13 +16,26 @@ in the paper, and checks every step of the proof:
      tails with sigma = -1 as in [Sai26, Proposition 3.4]), their Bernstein coefficients, and the nonnegativity of all coefficients
      after the substitutions r = r0 + rho, s = s_min + tau (Algorithm 3.3, Theorem 3.4).
   5. For each r < r0: the fixed-r certificate for n >= N0, and the direct computation of the
-     coefficients below N0, with one additional factor if listed (Lemma 3.6).
+     coefficients below N0, with one additional factor if listed (Lemma 3.6).  Where an additional
+     part is listed, it also checks that it is needed: without it some coefficient below N0 is negative.
+     The direct computations use 64-bit integers; a bound on their size is checked first (see below).
 
-Usage:  python3 check.py [certificate files]      (default: all files in certificates/)
+When run on the whole directory, it then checks the collection as a whole against manifest.csv and
+manifest_rr.csv, which contain the data printed in Table 2 of the paper:
+  6. there is exactly one certificate for each of the 3 * 138 triples (family, R, S) with gcd(R, S) = 1,
+     1 <= S < R/2, R <= 30, and for each of the 8 cases of Theorem 5.1, and no other file;
+  7. for each pair (R, S), the three families use the same four parts B, all congruent to +-S mod R and
+     pairwise coprime, and the same additional part b', which is congruent to +-S mod R and not in B;
+  8. B, b', the thresholds k0 and the exceptional values of k agree with the manifest (Table 2), and the
+     data of the eight Rogers-Ramanujan certificates agree with manifest_rr.csv.
+The program exits with status 1 if any check fails.
+
+Usage:  python3 check.py [certificate files]      (default: all files in certificates/, then checks 6-8)
+        python3 check.py --collection-only         (checks 6-8 only)
 """
 import glob, json, os, sys, time
 from fractions import Fraction as Fr
-from math import comb
+from math import comb, factorial, gcd, prod
 import numpy as np
 
 
@@ -260,6 +273,8 @@ def check(cert):
                 need(bb.sub(r=VR + r0, s=P.c(0)).nonneg(), f"Bernstein coefficient, row {nm}, s=0")
                 count += 1
 
+    direct = lambda r, top, parts: direct_coefficients(cert, r, top, parts)
+
     # 5. finitely many r < r0
     small = {z["r"]: z for z in cert["small"]}
     need(sorted(small) == list(range(1, r0)), "every r < r0 is treated")
@@ -275,31 +290,123 @@ def check(cert):
                 need(bb.sub(r=P.c(r), s=VS + s0).nonneg(), f"fixed-r Bernstein coefficient, r={r}")
         need(len(extra) <= 1, "at most one extra part")
         top = N0 + (extra[0] if extra else 0)
-        A = np.zeros(top + 1, dtype=np.int64)
-        m = r
-        while as_int(g[0](m)) <= top:
-            s = (-1) ** (m - r) if alt else 1
-            for e, gi in zip(sg, g):
-                k = as_int(gi(m))
-                if k <= top:
-                    A[k] += s * e
-            m += 1
-        for b in B + extra:                      # divide by 1-q^b: cumulative sums along residue classes
-            for j in range(b):
-                A[j::b] = np.cumsum(A[j::b])
-        need(int(A.min()) >= 0, f"direct coefficients, r={r}")
+        need(int(direct(r, top, B + extra).min()) >= 0, f"direct coefficients, r={r}")
+        if extra:
+            need(int(direct(r, N0 - 1, B).min()) < 0, f"additional part not needed, r={r}")
     return count
+
+
+def int64_safe(top, parts):
+    """The numerator has coefficients of absolute value at most 2 (coincident exponents have equal signs).
+    After dividing by the first h factors 1-q^b, every coefficient up to q^top is at most
+    2 * #{(j_1..j_h) >= 0 : sum j_i b_i <= top} <= 2 (top + sum b)^h / (h! prod b) in absolute value."""
+    for h in range(1, len(parts) + 1):
+        pre = parts[:h]
+        if 2 * (top + sum(pre)) ** h >= (2 ** 63 - 1) * factorial(h) * prod(pre):
+            return False
+    return True
+
+
+def direct_coefficients(cert, r, top, parts):
+    alt = cert["family"] in ("U", "RR")
+    sg, g = exps(cert)
+    need(int64_safe(top, parts), "64-bit range")
+    A = np.zeros(top + 1, dtype=np.int64)
+    m = r
+    while as_int(g[0](m)) <= top:
+        s = (-1) ** (m - r) if alt else 1
+        for e, gi in zip(sg, g):
+            k = as_int(gi(m))
+            if k <= top:
+                A[k] += s * e
+        m += 1
+    need(int(np.abs(A).max()) <= 2, "numerator coefficients")
+    for b in parts:                          # divide by 1-q^b: cumulative sums along residue classes
+        for j in range(b):
+            A[j::b] = np.cumsum(A[j::b])
+    return A
+
+
+def admissible(b, R, S):
+    return b % R in (S % R, (R - S) % R)
+
+
+def check_collection(certs, root):
+    """Checks 6-8 of the docstring.  certs: list of (file name, certificate)."""
+    import csv
+    want = {}
+    for row in csv.DictReader(open(os.path.join(root, "manifest.csv"))):
+        R, S = int(row["R"]), int(row["S"])
+        ints = lambda x: [int(t) for t in x.split()]
+        want[(R, S)] = dict(B=ints(row["B"]), bp=ints(row["bprime"]),
+                            k0={"U": int(row["k0_U"]), "V": int(row["k0_V"]), "Vp": int(row["k0_Vp"])},
+                            E={"U": ints(row["E_U"]), "V": ints(row["E_V"]), "Vp": ints(row["E_Vp"])})
+    pairs = {(R, S) for R in range(3, 31) for S in range(1, R) if 2 * S < R and gcd(R, S) == 1}
+    need(set(want) == pairs and len(pairs) == 138, "manifest: the 138 coprime pairs")
+    want_rr = {}
+    for row in csv.DictReader(open(os.path.join(root, "manifest_rr.csv"))):
+        key = (int(row["alpha"]), int(row["beta"]), tuple(int(t) for t in row["B"].split()))
+        want_rr[key] = (int(row["r0"]), int(row["N0_max"]) if row["N0_max"] else None)
+    need(len(want_rr) == 8, "manifest: eight Rogers-Ramanujan cases")
+    seen = {}
+    for fn, c in certs:
+        f = c["family"]
+        key = (f, c["alpha"], c["beta"], tuple(c["B"])) if f == "RR" else (f, c["R"], c["S"])
+        need(key not in seen, f"duplicate certificate {key}")
+        seen[key] = c
+        name = (f"RR_a{c['alpha']}_b{c['beta']}_B{'-'.join(map(str, c['B']))}.json" if f == "RR"
+                else f"{f}_R{c['R']}_S{c['S']}.json")
+        need(os.path.basename(fn) == name, f"file name {os.path.basename(fn)}")
+    expected = {(f, R, S) for (R, S) in pairs for f in ("U", "V", "Vp")} | {("RR",) + k for k in want_rr}
+    need(set(seen) == expected, f"certificates missing: {sorted(expected - set(seen))[:5]}, "
+                                f"unexpected: {sorted(set(seen) - expected)[:5]}")
+    for (R, S), w in want.items():
+        B, bps = w["B"], set()
+        need(len(B) == 4 and all(admissible(b, R, S) for b in B), f"parts of ({R},{S})")
+        need(all(gcd(x, y) == 1 for i, x in enumerate(B) for y in B[i + 1:]), f"pairwise coprime ({R},{S})")
+        for f in ("U", "V", "Vp"):
+            c = seen[(f, R, S)]
+            shift = -1 if f == "V" else 0          # Merca's k: k = r - 1 for V, k = r otherwise
+            need(c["B"] == B, f"{f} ({R},{S}): B differs from the manifest")
+            need(c["r0"] + shift == w["k0"][f], f"{f} ({R},{S}): k0 differs from the manifest")
+            exc = sorted(z["r"] + shift for z in c["small"] if z["extra"])
+            need(exc == w["E"][f], f"{f} ({R},{S}): exceptional k differ from the manifest")
+            bps |= {z["extra"][0] for z in c["small"] if z["extra"]}
+        need(sorted(bps) == w["bp"], f"({R},{S}): additional part differs from the manifest")
+        for b in bps:
+            need(admissible(b, R, S) and b not in B, f"({R},{S}): additional part {b} not admissible")
+    for (al, be, B), (r0, N0) in want_rr.items():
+        c = seen[("RR", al, be, B)]
+        need(c["r0"] == r0 and max([z["N0"] for z in c["small"]], default=None) == N0
+             and not any(z["extra"] for z in c["small"]), f"RR ({al},{be}) {B}: differs from the manifest")
 
 
 if __name__ == "__main__":
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "certificates")
-    files = sys.argv[1:] or sorted(glob.glob(os.path.join(here, "*.json")))
-    t0, ok, total = time.time(), 0, 0
+    only = "--collection-only" in sys.argv            # skip the per-certificate checks (used by mutation_test.py)
+    args = [a for a in sys.argv[1:] if a != "--collection-only"]
+    whole = not args
+    files = args or sorted(glob.glob(os.path.join(here, "*.json")))
+    t0, ok, total, certs = time.time(), 0, 0, []
     for fn in files:
         cert = json.load(open(fn))
+        certs.append((fn, cert))
+        if only:
+            ok += 1
+            continue
         try:
             total += check(cert)
             ok += 1
         except Fail as e:
             print(f"FAILED {os.path.basename(fn)}: {e}")
     print(f"{ok} of {len(files)} certificates verified ({total} Bernstein polynomials), {time.time()-t0:.0f} s")
+    good = ok == len(files)
+    if whole:
+        try:
+            check_collection(certs, os.path.dirname(here))
+            print("collection: 422 certificates as in manifest.csv and manifest_rr.csv (Table 2); "
+                  "common parts and additional parts admissible")
+        except Fail as e:
+            print(f"FAILED collection check: {e}")
+            good = False
+    sys.exit(0 if good else 1)

@@ -1,0 +1,23 @@
+unchanged collection: exit status 0
+threshold r0 lowered                     exit status 1   FAILED V_R11_S2.json: Bernstein coefficient, row b3, s=0
+additional part removed                  exit status 1   FAILED V_R7_S1.json: direct coefficients, r=1
+unnecessary additional part              exit status 1   FAILED V_R8_S1.json: additional part not needed, r=1
+polynomial part Q_B perturbed            exit status 1   FAILED U_R13_S4.json: quasi-polynomial identity at n=0
+periodic part perturbed                  exit status 1   FAILED Vp_R17_S3.json: quasi-polynomial identity at n=1
+error bound eps_max lowered              exit status 1   FAILED V_R19_S5.json: eps bounds
+antidifference perturbed                 exit status 1   FAILED V_R23_S6.json: W(m+1)-W(m) = f(m)
+event list wrong                         exit status 1   FAILED Vp_R29_S12.json: order of events 1
+a part dropped                           exit status 1   FAILED U_R10_S3.json: degree of Q_B
+a part replaced                          exit status 1   FAILED V_R10_S3.json: periodic parts
+a small r missing                        exit status 1   FAILED U_R25_S7.json: every r < r0 is treated
+bound N0 lowered                         exit status 1   FAILED V_R30_S7.json: N0
+s0 changed                               exit status 1   FAILED Vp_R21_S8.json: N0
+Rogers-Ramanujan r0 lowered              exit status 1   FAILED RR_a5_b3_B2-3-7-13.json: Bernstein coefficient, row III, s=0
+certificate missing                      exit status 1   FAILED collection check: certificates missing: [('Vp', 26, 5)], unexpected: []
+certificate duplicated                   exit status 1   FAILED collection check: duplicate certificate ('U', 7, 1)
+table: threshold k0 differs              exit status 1   FAILED collection check: V (7,1): k0 differs from the manifest
+table: B differs                         exit status 1   FAILED collection check: pairwise coprime (7,1)
+table: b' differs                        exit status 1   FAILED collection check: (7,1): additional part differs from the manifest
+table: exceptional k differ              exit status 1   FAILED collection check: U (7,1): exceptional k differ from the manifest
+table: Rogers-Ramanujan entry differs    exit status 1   FAILED collection check: RR (5,3) (2, 3, 7, 13): differs from the manifest
+21 kinds of errors, all rejected: True

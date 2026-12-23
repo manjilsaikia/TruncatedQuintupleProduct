@@ -1,0 +1,11 @@
+three factors, U: 2 of 63 pairs with R <= 20: [(3, 1), (4, 1)]
+three factors, V: 3 of 63 pairs with R <= 20: [(3, 1), (4, 1), (5, 2)]
+three factors, V': 38 of 63 pairs with R <= 20: ...
+Theorem 5.1, (alpha, beta) = (5, 3), k = 1: omitting 1 from [1, 4, 9, 11] gives coefficient -1 at q^7
+Theorem 5.1, (alpha, beta) = (5, 3), k = 1: omitting 4 from [1, 4, 9, 11] gives coefficient -1 at q^25
+Theorem 5.1, (alpha, beta) = (5, 3), k = 1: omitting 9 from [1, 4, 9, 11] gives coefficient -1 at q^25
+Theorem 5.1, (alpha, beta) = (5, 3), k = 1: omitting 11 from [1, 4, 9, 11] gives coefficient -1 at q^25
+Theorem 5.1, (alpha, beta) = (5, 3), k = 1: omitting 2 from [2, 3, 7, 13] gives coefficient -1 at q^13
+Theorem 5.1, (alpha, beta) = (5, 3), k = 1: omitting 3 from [2, 3, 7, 13] gives coefficient -1 at q^7
+Theorem 5.1, (alpha, beta) = (5, 3), k = 1: omitting 7 from [2, 3, 7, 13] gives coefficient -1 at q^13
+Theorem 5.1, (alpha, beta) = (5, 3), k = 1: omitting 13 from [2, 3, 7, 13] gives coefficient -1 at q^19
