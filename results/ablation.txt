@@ -1,0 +1,2 @@
+without the additional part (R <= 20): 96 cases (family, pair) that use b'; another set of four parts works for 13, five parts for 21, none of the candidate sets for 62; 108 s
+error range for the 132 chosen sets with prod(B) <= 1000000: Lemma 3.1 0.04 s, full period 5.56 s, same values

@@ -16,7 +16,7 @@ in the paper, and checks every step of the proof:
      tails with sigma = -1 as in [Sai26, Proposition 3.4]), their Bernstein coefficients, and the nonnegativity of all coefficients
      after the substitutions r = r0 + rho, s = s_min + tau (Algorithm 3.3, Theorem 3.4).
   5. For each r < r0: the fixed-r certificate for n >= N0, and the direct computation of the
-     coefficients below N0, with one additional factor if listed (Lemma 3.6).  Where an additional
+     coefficients below N0, with one additional factor if listed (Lemma 3.7).  Where an additional
      part is listed, it also checks that it is needed: without it some coefficient below N0 is negative.
      The direct computations use 64-bit integers; a bound on their size is checked first (see below).
 

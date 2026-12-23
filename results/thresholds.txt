@@ -1,0 +1,4 @@
+criterion holds for 422 of 422 certificates; least threshold = stored r0 for 422
+largest total degree in (r, s) of the checked polynomials: 5 (bound 7)
+candidate sets preceding the chosen set, over all families and pairs: 0 (0 means that the first candidate was chosen every time); of these, with a threshold beyond the cutoff 80: 0 []
+1 s

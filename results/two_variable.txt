@@ -7,5 +7,5 @@ Phi'_1: 10395 nonzero coefficients with n <= 100, negative: 0, support |s| <= n+
 Phi'_2: 9964 nonzero coefficients with n <= 100, negative: 0, support |s| <= n+1 and symmetric: True
 Phi'_3: 8944 nonzero coefficients with n <= 100, negative: 0, support |s| <= n+1 and symmetric: True
 substitution z -> q^S, q -> q^R reproduces Conjecture 1.1 for the tested pairs: True
-converse: [q^(Rn+s)] of the series of Conjecture 1.1 with S = 1, R = 21 equals [q^n z^s] Phi for n <= 8, |s| <= n+1, k <= 3: True
+converse: [q^(Rn+s)] of the series of Conjecture 1.1 with S = 1, R = 30 equals [q^n z^s] Phi for n <= 13, |s| <= n+1, k <= 3: True
 identity for Phi_0 (k = 0) verified for n <= 40: True

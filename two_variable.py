@@ -11,8 +11,9 @@ Computations for Conjecture 6.2 (Section 6 of the paper).
 3. Checks that the substitution z -> q^S, q -> q^R gives the quintuple product series of Conjecture 1.1,
    computed directly from the definition (with the infinite products expanded).
 4. Checks the converse direction of Proposition 6.3: for S = 1 and R > 2n + 3 the coefficient of q^(Rn+s)
-   in the series of Conjecture 1.1 equals [q^n z^s] Phi_k (or Phi'_k) for |s| <= n + 1.
-5. Checks the identity Phi_0 = D - (q;q^2)_inf sum_i (-1)^i z^(2i) q^(i^2), D = 1/(zq, q/z; q)_inf, used in Proposition 6.4.
+   in the series of Conjecture 1.1 equals [q^n z^s] Phi_k (or Phi'_k) for |s| <= n + 1.  This is done for R = 30
+   and n <= 13, the range of Corollary 6.4.
+5. Checks the identity Phi_0 = D - (q;q^2)_inf sum_i (-1)^i z^(2i) q^(i^2), D = 1/(zq, q/z; q)_inf, used in Proposition 6.5.
 
 Usage:  python3 two_variable.py [NMAX KMAX]      (default 100 3)
 """
@@ -174,8 +175,8 @@ if __name__ == "__main__":
             assert L == (X if kind == "V" else [-v for v in X]), (R, S, kind, k)
     print("substitution z -> q^S, q -> q^R reproduces Conjecture 1.1 for the tested pairs: True")
     # converse: S = 1, R > 2 n0 + 3
-    n0 = 8
-    R = 2 * n0 + 5
+    n0 = 13
+    R = 30                    # R > 2 n0 + 3
     N = R * n0 + n0 + 1
     C = Crank(n0)
     for kind, ks in (("V", range(0, 4)), ("Vp", range(1, 4))):

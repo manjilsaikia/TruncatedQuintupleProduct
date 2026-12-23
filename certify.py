@@ -237,7 +237,7 @@ class Cert:
 
 
 def small_r(c, r, residues):
-    """Section 3, "Finitely many r": fixed-r certificate for n >= N0, direct check below, Lemma 3.6 if needed."""
+    """Section 3, "Finitely many r": fixed-r certificate for n >= N0, direct check below, Lemma 3.7 if needed."""
     step = 2 if c.alt else 1
     s0 = next((s for s in range(2, 200, step) if c.fixed(r, s)), None)
     if s0 is None:
