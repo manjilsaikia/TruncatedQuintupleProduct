@@ -1,2 +1,2 @@
 statements: 16880 series tested (r <= 40, n <= 40000), failures: 0, 8 s
-Conjecture 1.2 from the definitions (R <= 16, k <= 4, N <= 1000), failures: 0
+Conjecture 1.1 from the definitions (R <= 16, k <= 4, N <= 1000), failures: 0

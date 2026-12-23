@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Computations for Conjecture 1.6 (Section 5 of the paper).
+Computations for Conjecture 6.1 (Section 6 of the paper).
 
-1. Checks the expansion (5.1) of 1/(z, q/z; q)_inf by multiplying back with (z, q/z; q)_inf.
+1. Checks the expansion (3) of 1/(z, q/z; q)_inf by multiplying back with (z, q/z; q)_inf.
 2. Computes all coefficients [q^n z^s] of Phi_k(z,q) and Phi'_k(z,q) for n <= NMAX and reports negative ones.
-3. Checks that the substitution z -> q^S, q -> q^R gives the quintuple product series of Conjecture 1.2,
+3. Checks that the substitution z -> q^S, q -> q^R gives the quintuple product series of Conjecture 1.1,
    computed directly from the definition (with the infinite products expanded).
 
 Usage:  python3 two_variable.py [NMAX KMAX]      (default 100 3)
@@ -34,7 +34,7 @@ def inv_qq_squared(N):
 
 
 class Crank:
-    """C(t) = [z^t] 1/(z,q/z;q)_inf as a list of q-coefficients up to q^N, by (5.1)."""
+    """C(t) = [z^t] 1/(z,q/z;q)_inf as a list of q-coefficients up to q^N, by (3)."""
 
     def __init__(self, N):
         self.N, self.p2, self.cache = N, inv_qq_squared(N), {}
@@ -139,7 +139,7 @@ def merca_series(R, S, k, N, prime):
 
 
 if __name__ == "__main__":
-    print("expansion (5.1) verified:", check_expansion())
+    print("expansion (3) verified:", check_expansion())
     C = Crank(NMAX)
     smax = NMAX + 60          # beyond this range the coefficients are 0, see the paper
     for kind, ks in (("V", range(0, KMAX + 1)), ("Vp", range(1, KMAX + 1))):
@@ -161,4 +161,4 @@ if __name__ == "__main__":
                     L[e] += x
             X = merca_series(R, S, k, N, kind == "Vp")
             assert L == (X if kind == "V" else [-v for v in X]), (R, S, kind, k)
-    print("substitution z -> q^S, q -> q^R reproduces Conjecture 1.2 for the tested pairs: True")
+    print("substitution z -> q^S, q -> q^R reproduces Conjecture 1.1 for the tested pairs: True")

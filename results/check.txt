@@ -1,1 +1,1 @@
-422 of 422 certificates verified (10896 Bernstein polynomials), 22 s
+422 of 422 certificates verified (10896 Bernstein polynomials), 23 s

@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """
-Timings and size statistics for the ISSAC version of the paper.
+Timings and size statistics for Section 5 (Table 1, Figure 1) of the paper.
 
 For every certificate (family, R, S) this program measures, on one core,
   * the time to search the parts and build the certificate (certify.py),
   * the time to verify it (check.py),
 and records the size of the certificate: the number of Bernstein polynomials, their numbers of
-monomials after the substitutions of Algorithm 3.2, and the thresholds r0 and N0.
+monomials after the substitutions of Algorithm 3.3, and the thresholds r0 and N0.
 
-Output: issac/results/benchmark.csv and a short summary on stdout.
-Usage:  python3 issac/benchmark.py [--rmax 30]
+Output: results/benchmark.csv and a short summary on stdout.
+Usage:  python3 benchmark.py [--rmax 30]
 """
 import argparse, csv, os, platform, sys, time
 from math import gcd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import certify, check  # noqa: E402
 
 

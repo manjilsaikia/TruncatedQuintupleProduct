@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Direct numerical test of the statements of Theorems 1.3, 1.4 and 1.5, independent of the certificates'
+Direct numerical test of the statements of Theorems 1.2 and 5.1, independent of the certificates'
 proof machinery: for each certificate, the coefficients of X_r(q) / prod_{b in B}(1-q^b), with the extra
 part where the certificate lists one, are computed for 1 <= r <= RMAX and n <= NMAX.  Also, the series
-D_{R,S,k} and D'_{R,S,k} of Conjecture 1.2 are computed from their definitions for R <= RDEF.
+D_{R,S,k} and D'_{R,S,k} of Conjecture 1.1 are computed from their definitions for R <= RDEF.
 
 Usage:  python3 test_statements.py [RMAX NMAX]      (default 40 40000)
 """
@@ -61,7 +61,7 @@ def test(cert):
 
 
 def definitions():
-    """Conjecture 1.2 from the definitions, with the infinite products expanded."""
+    """Conjecture 1.1 from the definitions, with the infinite products expanded."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from two_variable import merca_series
     bad = 0
@@ -83,4 +83,4 @@ if __name__ == "__main__":
         fails += test(json.load(open(fn)))
         n += RMAX
     print(f"statements: {n} series tested (r <= {RMAX}, n <= {NMAX}), failures: {fails}, {time.time()-t0:.0f} s")
-    print(f"Conjecture 1.2 from the definitions (R <= {RDEF}, k <= {KDEF}, N <= {NDEF}), failures: {definitions()}")
+    print(f"Conjecture 1.1 from the definitions (R <= {RDEF}, k <= {KDEF}, N <= {NDEF}), failures: {definitions()}")

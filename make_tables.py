@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Writes the LaTeX tables and the plot data of the ISSAC version of the paper from issac/results/benchmark.csv
+Writes the LaTeX tables and the plot data of the paper from results/benchmark.csv
 and the certificates:
   results/summary.tex      Table 1  (sizes and timings by ranges of R)
   results/parts.tex        Table 2  (the sets B_{R,S}, the extra part b' and the thresholds k0)
   results/growth.dat       data for Figure 1 (largest k0 and N0 for each R)
 
-Usage:  python3 issac/make_tables.py
+Usage:  python3 make_tables.py
 """
 import csv, glob, json, os
 from collections import defaultdict
@@ -41,7 +41,7 @@ by = defaultdict(dict)
 for r in rows:
     by[(r["R"], r["S"])][r["family"]] = r
 extra = defaultdict(set)
-for fn in glob.glob(os.path.join(os.path.dirname(HERE), "certificates", "[UV]*.json")):
+for fn in glob.glob(os.path.join(HERE, "certificates", "[UV]*.json")):
     z = json.load(open(fn))
     for s in z["small"]:
         if s["extra"]:

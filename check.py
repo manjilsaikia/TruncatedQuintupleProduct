@@ -8,15 +8,15 @@ in the paper, and checks every step of the proof:
 
   1. Q_B and the periodic parts eps_b: the identity p_B(n) = Q_B(n) + sum_b eps_b(n mod b) is checked
      for 0 <= n < sum(B).  Both sides have generating functions N(q)/prod(1-q^b) with deg N < sum(B),
-     so this implies the identity for all n >= 0.  Then eps_min = sum of minima and eps_max = sum of
+     so this implies the identity for all n >= 0 (Lemma 4.1).  Then eps_min = sum of minima and eps_max = sum of
      maxima are valid bounds (no Chinese remainder argument is needed for validity).
   2. The order of the exponents (Lemma 2.3), checked as polynomial inequalities in m >= 1.
   3. The discrete antiderivative stored in the certificate: W(m+1)-W(m) = f(m) or G(m)+G(m+1) = f(m).
-  4. The lower bounds of Proposition 3.1 (four-term blocks) or of [Sai26, Proposition 3.4]
-     (alternating tails), their Bernstein coefficients, and the nonnegativity of all coefficients
-     after the substitutions r = r0 + rho, s = s_min + tau (Algorithm 3.2, Theorem 3.3).
+  4. The lower bounds of Proposition 3.2 (four-term blocks with sigma = 1, and alternating
+     tails with sigma = -1 as in [Sai26, Proposition 3.4]), their Bernstein coefficients, and the nonnegativity of all coefficients
+     after the substitutions r = r0 + rho, s = s_min + tau (Algorithm 3.3, Theorem 3.4).
   5. For each r < r0: the fixed-r certificate for n >= N0, and the direct computation of the
-     coefficients below N0, with one additional factor if listed (Lemma 3.4).
+     coefficients below N0, with one additional factor if listed (Lemma 3.6).
 
 Usage:  python3 check.py [certificate files]      (default: all files in certificates/)
 """
@@ -246,7 +246,7 @@ def check(cert):
     r0 = cert["r0"]
     count = 0
     for nm, bs, L, smin, zero in rows:
-        if smin is None:            # case (b) of Proposition 3.1: s = 0
+        if smin is None:            # case (2) of Proposition 3.2: s = 0
             need((L.sub(r=VR + r0) + 1).nonneg(), f"L >= -1 in {nm}")
             for bb in bs:
                 need(bb.sub(r=VR + r0, s=P.c(0)).nonneg(), f"Bernstein coefficient, row {nm}, s=0")

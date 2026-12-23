@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
 Certificates for the finite-product refinements of truncated Jacobi triple product
-and quintuple product series (Theorems 1.4 and 1.5 of the paper).
+and quintuple product series (Theorems 1.2 and 5.1 of the paper).
 
-Families (r = index of the first block of the tail, as in Section 3 of the paper):
+Families (r = index of the first block of the tail, as in Section 2 of the paper):
   U   : sum_{m>=r} (-1)^(m-r) (q^{x_m} - q^{y_m})                    Jacobi triple product
   V   : sum_{m>=r} (q^{a_m} - q^{b_m} - q^{c_m} + q^{d_m})             quintuple product, D_{R,S,k} with k = r-1
   Vp  : sum_{m>=r} (q^{c_m} - q^{d_m} - q^{a_{m+1}} + q^{b_{m+1}})     quintuple product, -D'_{R,S,k} with k = r
   RR  : sum_{m>=r} (-1)^(m-r) (q^{x_m} - q^{y_m}), x_m=(al m^2+be m)/2, y_m=(al (m+1)^2-be (m+1))/2
 
 For each family and each pair (R,S) the program searches a set B of four parts congruent to +-S mod R,
-runs the algorithm of Section 3 for r >= r0, treats r < r0 as described at the end of Section 3,
+runs the algorithm of Section 3 for r >= r0, treats r < r0 as described in Section 3 (paragraph "Finitely many r"),
 and writes a JSON certificate.  All arithmetic is exact (python-flint).  The certificates are
 checked by the independent program check.py.
 
@@ -155,7 +155,7 @@ class Cert:
         self.F = alt_antidiff(f) if self.alt else plain_antidiff(f)
         self.rows = self.alt_rows() if self.alt else self.block_rows()
 
-    # ---- alternating tails: [Sai26, Proposition 3.4] with w = 1
+    # ---- alternating tails: Proposition 3.2 with sigma = -1, w = 1 ([Sai26, Proposition 3.4])
     def alt_rows(self):
         x, y = self.g
         G, E, Qn = self.F, self.E, self.Qn
@@ -171,7 +171,7 @@ class Cert:
             out.append(dict(name=nm, betas=bernstein(p, L, self.d), L=L, zero_row=zero_row, smin=2))
         return out
 
-    # ---- tails with four terms per block: Proposition 3.1
+    # ---- tails with four terms per block: Proposition 3.2 with sigma = 1
     def block_rows(self):
         ev = events(self.fam, self.R, self.S)
         self.ev = ev
@@ -237,7 +237,7 @@ class Cert:
 
 
 def small_r(c, r, residues):
-    """End of Section 3: fixed-r certificate for n >= N0, direct check below, Lemma 3.4 if needed."""
+    """Section 3, "Finitely many r": fixed-r certificate for n >= N0, direct check below, Lemma 3.6 if needed."""
     step = 2 if c.alt else 1
     s0 = next((s for s in range(2, 200, step) if c.fixed(r, s)), None)
     if s0 is None:
